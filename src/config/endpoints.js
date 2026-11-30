@@ -28,13 +28,15 @@ const goldsky = (name, version) =>
 
 const GRAPH_NODE = {
     registry: process.env.REGISTRY_URL || goldsky('futarchy-registry-gnosis', '1.0.0'),
-    candles: process.env.CANDLES_URL || goldsky('futarchy-candles-gnosis', '1.0.0'),
+    // 1.1.0, here and for mainnet, indexes FutarchyCategoricalFactory as well (answer tokens and pools,
+    // Proposal.outcomes); 1.0.0 only knows YES/NO proposals.
+    candles: process.env.CANDLES_URL || goldsky('futarchy-candles-gnosis', '1.1.0'),
     // Mainnet (chain 1) runs as its own subgraph: Uniswap V3 instead of
     // Algebra, so it is a separate manifest rather than a second network on
     // the Gnosis one. Must stay set — candlesUpstream() falls back to the
     // Gnosis endpoint when it is null, answering chain-1 queries with Gnosis
     // data instead of erroring.
-    candlesMainnet: process.env.CANDLES_MAINNET_URL || goldsky('futarchy-candles-mainnet', '1.0.0'),
+    candlesMainnet: process.env.CANDLES_MAINNET_URL || goldsky('futarchy-candles-mainnet', '1.1.0'),
 };
 
 // ⚠️  IMPORTANT: Port mapping for Checkpoint indexers:
@@ -46,6 +48,8 @@ const CHECKPOINT = {
     registry: process.env.REGISTRY_URL || 'http://localhost:3003/graphql',
     // 3004 was a staging instance that no longer exists; 3001 is what the
     // proposals-candles docker-compose actually publishes.
+    // 1.1.0, here and for mainnet, indexes FutarchyCategoricalFactory as well (answer tokens and pools,
+    // Proposal.outcomes); 1.0.0 only knows YES/NO proposals.
     candles: process.env.CANDLES_URL || 'http://localhost:3001/graphql',
     // Isolated mainnet candles checkpoint (chain 1); see futarchy-indexers
     // proposals-candles/checkpoint/docker-compose.mainnet.yml (VM port 3002)
